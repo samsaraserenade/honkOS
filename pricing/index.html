@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>honkOS pricing</title>
+<meta name="description" content="One honk is free. After that, it's 4 bits.">
+<link rel="icon" href="../goose.svg">
+<meta property="og:title" content="honkOS pricing">
+<meta property="og:description" content="One honk is free. After that, it's 4 bits.">
+<meta property="og:url" content="https://samsaraserenade.github.io/honkOS/pricing/">
+<meta property="og:image" content="https://samsaraserenade.github.io/honkOS/pricing/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:dark;--bg:#161618;--line:#303034;--ink:#f4f4f5;--soft:#a5a5ab;--beak:#ff9a3c;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0}
+.wrap{max-width:1216px;margin:0 auto;padding:0 28px}
+:focus-visible{outline:2px solid var(--beak);outline-offset:3px}
+header .wrap{display:flex;align-items:center;gap:12px;height:76px}
+header svg{width:34px;height:34px}header b{font-weight:600;letter-spacing:-.01em}
+header span{margin-left:auto;color:var(--soft);font-size:15px}
+h1{font-size:clamp(2.5rem,5.2vw,4.1rem);line-height:1.04;letter-spacing:-.04em;font-weight:600;margin:30px 0 44px}
+h1 span{color:var(--soft)}
+h2{font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.12;letter-spacing:-.03em;font-weight:600;margin:0;text-wrap:balance}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.plan{padding:0 32px;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.plan:first-child{padding-left:0;border:0}.plan:last-child{padding-right:0}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;font-size:1.25rem;font-weight:600;letter-spacing:-.015em}
+.top span{font-weight:400;color:var(--soft)}
+.pro .top span{color:var(--beak)}
+.screens{display:flex;gap:8px;margin-bottom:20px}
+.screen{flex:1;min-width:0;height:212px;margin:0;background:#000;color:#b4b4b4;font:15px/20px var(--mono);padding:6px 8px;overflow:hidden;white-space:pre-wrap;word-break:break-all}
+.plan p{margin:0 0 22px;color:var(--soft);min-height:3.1em}
+button{font:600 1rem/1 Inter,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:none;border:1px solid #4a4a50;border-radius:8px;padding:16px;width:100%;cursor:pointer;margin-top:auto}
+button:hover{border-color:#85858c}
+.pro button{background:var(--beak);border-color:var(--beak);color:#1b1206}.pro button:hover{background:#ffab5c}
+button:disabled{background:none!important;border-color:var(--line)!important;color:var(--soft)!important;cursor:default}
+section{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;padding-top:112px}
+section>div>p{color:var(--soft);max-width:34em;margin:24px 0 0}
+.bits{font:clamp(1.5rem,4.6vw,3.3rem)/1.35 var(--mono);display:grid;grid-template-columns:auto 1fr;column-gap:1.1em;align-items:baseline;margin:0}
+.bits dt{font:1.05rem Inter,"Segoe UI",system-ui,sans-serif;color:var(--soft)}.bits dd{margin:0;letter-spacing:.06em}
+.bits b{color:var(--beak);font-weight:inherit}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:500px}
+th,td{text-align:left;padding:13px 16px 13px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}
+thead th{font-weight:600}tbody th{color:var(--soft)}
+footer{color:var(--soft);font-size:15px;padding:88px 0 48px}
+@media(max-width:900px){header span{display:none}.wrap{padding:0 20px}h1{margin:16px 0 34px}.plans{grid-template-columns:minmax(0,1fr)}.plan,.plan:first-child,.plan:last-child{padding:28px 0;border:0;border-top:1px solid var(--line)}.plan p{min-height:0}section{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:72px}}
+header nav{margin-left:auto;display:flex;gap:26px;font-size:15px}header nav a{color:var(--soft);text-decoration:none}header nav a:hover{color:var(--ink)}
+@media(max-width:480px){header nav{gap:16px}}
+</style>
+<header><div class="wrap"><svg viewBox="0 0 16 15" aria-hidden="true" id="goose"></svg><b>honkOS</b><nav><a href="../">Support us</a><a href="https://raw.githubusercontent.com/samsaraserenade/honkOS/main/honkOS.iso">Download (48 KB)</a></nav></div></header>
+<main class="wrap">
+  <h1>One honk is free. <span>After that, it's 4&nbsp;bits.</span></h1>
+  <div class="plans">
+    <div class="plan"><div class="top">Free <span>0 bits</span></div>
+      <div class="screens"><pre class="screen" id="free" role="img" aria-label="A screen that says HONK once">HONK_</pre></div>
+      <p id="freetext">1 honk. No advertisements, except the Pro upgrade prompt.</p><button id="up">Upgrade to Pro</button></div>
+    <div class="plan pro"><div class="top">Pro <span>4 bits</span></div>
+      <div class="screens"><pre class="screen run" role="img" aria-label="A screen filling with HONK, without end"></pre></div>
+      <p>Unlimited honks, with premium honk scheduling. Cannot be cancelled.</p><button id="get">Get Pro</button></div>
+    <div class="plan"><div class="top">Enterprise <span>Ask the goose</span></div>
+      <div class="screens"><pre class="screen run" role="img" aria-label="A screen filling with HONK"></pre><pre class="screen run" role="img" aria-label="A second screen filling with HONK, as a backup"></pre></div>
+      <p>A second goose, in case the first one stops. The first one can't stop.</p><button id="sales">Contact sales</button></div>
+  </div>
+  <section><h2>Here is what you're paying for</h2><div>
+    <dl class="bits"><dt>Free</dt><dd>1111<b>1110</b></dd><dt>Pro</dt><dd>1111<b>0001</b></dd></dl>
+    <p>This is byte 15 of 19. In Free it tells the goose to stop. In Pro it tells the goose to start again. Both versions are 19 bytes, because the free one could always do this.</p></div></section>
+  <section><h2>Compare plans</h2><div class="scroll"><table>
+    <thead><tr><td></td><th scope="col">Free</th><th scope="col">Pro</th><th scope="col">Enterprise</th></tr></thead>
+    <tbody><tr><th scope="row">Honks</th><td>1</td><td>Unlimited</td><td>Unlimited, twice</td></tr>
+    <tr><th scope="row">Size</th><td>19 bytes</td><td>19 bytes</td><td>38 bytes</td></tr>
+    <tr><th scope="row">CPU use</th><td>100%</td><td>100%</td><td>200%</td></tr>
+    <tr><th scope="row">Telemetry</th><td>None</td><td>None</td><td>None</td></tr>
+    <tr><th scope="row">Sound</th><td>No</td><td>No</td><td>No</td></tr>
+    <tr><th scope="row">Support</th><td>honk</td><td>honk</td><td>Honk</td></tr></tbody></table></div></section>
+  <footer>honkOS is a goose. Nothing here is for sale.</footer>
+</main>
+<script>
+const G=['.........XXX....','........XXXXX...','........XX.XXoo.','........XXXXXooo','........XXXX....','.........XXX....','.........XXX....','.X.......XXX....','.XXX....XXXX....','.XXXXXXXXXXXX...','..XXXXXXXXXXX...','...XXXXXXXXX....','....XXXXXXX.....','.....o..o.......','.....oo.oo......'];
+const $=id=>document.getElementById(id);
+$('goose').innerHTML=G.map((l,y)=>[...l].map((c,x)=>c==='.'?'':`<rect x="${x}" y="${y}" width=".86" height=".86" fill="${c==='X'?'#fff':'#ff9a3c'}"/>`).join('')).join('');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Honk along each row like the real thing: 10 rows, the text moving up a row when the last is full.
+function run(el,text,full){
+  const cols=()=>Math.max(4,Math.floor((el.clientWidth-16)/9.01));
+  let n=full?cols()*9+14:text.length;
+  const draw=()=>{const c=cols(),row=Math.floor(n/c),from=Math.max(0,row-9)*c;let s='';for(let i=from;i<n;i++){s+='HONK'[i%4];if((i+1)%c===0)s+='\n'}el.textContent=s+'_'};
+  draw();if(!still)setInterval(()=>{n+=1;draw()},45);else if(!full){n=cols()*9+14;draw()}
+}
+document.querySelectorAll('.run').forEach(el=>run(el,'',true));
+function upgrade(){if($('get').disabled)return;run($('free'),'HONK',false);$('freetext').textContent='4 bits changed. You have Pro now.';for(const id of['up','get']){$(id).disabled=true;$(id).textContent='Cannot be cancelled'}}
+$('up').onclick=$('get').onclick=upgrade;
+$('sales').onclick=()=>{$('sales').textContent='honk'};
+</script>
+</html>
