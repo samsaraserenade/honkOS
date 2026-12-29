@@ -85,7 +85,7 @@ header nav{margin-left:auto;display:flex;gap:26px;font-size:15px}header nav a{co
     <form class="give" id="give">
       <h2>Keep the internet on</h2>
       <fieldset class="often" aria-label="How often"><label><input type="radio" name="often" value="once" checked><span>Once</span></label><label><input type="radio" name="often" value="forever"><span>Forever</span></label></fieldset>
-      <fieldset class="sums" aria-label="How much"><label><input type="radio" name="sum" value="1"><span>1 byte</span></label><label><input type="radio" name="sum" value="4" checked><span>4 bytes</span></label><label><input type="radio" name="sum" value="19"><span>19 bytes</span></label></fieldset>
+      <fieldset class="sums" aria-label="How much"><label><input type="radio" name="sum" value="1"><span>1 byte</span></label><label><input type="radio" name="sum" value="4" checked><span>4 bytes</span></label><label><input type="radio" name="sum" value="18"><span>18 bytes</span></label></fieldset>
       <button class="go" id="go">Give 4 bytes</button>
       <button class="no" type="button" id="no">No thanks, let it end</button>
     </form>
@@ -110,7 +110,7 @@ header nav{margin-left:auto;display:flex;gap:26px;font-size:15px}header nav a{co
     <h2>Where your bytes go</h2>
     <div>
       <div class="bytes" id="bytes" aria-hidden="true"></div>
-      <dl class="key"><div><dt>4 bytes</dt><dd>go straight to HONK</dd></div><div><dt>15 bytes</dt><dd>administration</dd></div><div><dt>0 bytes</dt><dd>shareholders, telemetry, a browser</dd></div></dl>
+      <dl class="key"><div><dt>4 bytes</dt><dd>go straight to HONK</dd></div><div><dt>14 bytes</dt><dd>administration</dd></div><div><dt>0 bytes</dt><dd>shareholders, telemetry, a browser</dd></div></dl>
     </div>
   </section>
 
@@ -134,7 +134,7 @@ const G=['.........XXX....','........XXXXX...','........XX.XXoo.','........XXXXX
 const goose=G.map((l,y)=>[...l].map((c,x)=>c==='.'?'':`<rect x="${x}" y="${y}" width=".86" height=".86" fill="${c==='X'?'#fff':'#ff9a3c'}"/>`).join('')).join('');
 for(const s of document.querySelectorAll('[data-goose]')){s.setAttribute('viewBox','0 0 16 15');s.setAttribute('aria-hidden','true');s.innerHTML=goose}
 const $=id=>document.getElementById(id),N=384,grid=$('grid');
-grid.innerHTML='<i></i>'.repeat(N);$('bytes').innerHTML='<i></i>'.repeat(15)+'<i class="h"></i>'.repeat(4);
+grid.innerHTML='<i></i>'.repeat(N);$('bytes').innerHTML='<i></i>'.repeat(14)+'<i class="h"></i>'.repeat(4);
 let on=[];const cells=[...grid.children];
 const show=()=>$('left').textContent=`${on.length} of ${N}`;
 function light(){on=cells.map((_,i)=>i);cells.forEach(c=>c.className='');show()}

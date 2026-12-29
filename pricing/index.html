@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>honkOS pricing</title>
-<meta name="description" content="One honk is free. After that, it's 4 bits.">
+<meta name="description" content="One honk is free. After that, it's 1 bit.">
 <link rel="icon" href="../goose.svg">
 <meta property="og:title" content="honkOS pricing">
-<meta property="og:description" content="One honk is free. After that, it's 4 bits.">
+<meta property="og:description" content="One honk is free. After that, it's 1 bit.">
 <meta property="og:url" content="https://samsaraserenade.github.io/honkOS/pricing/">
 <meta property="og:image" content="https://samsaraserenade.github.io/honkOS/pricing/card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -52,12 +52,12 @@ header nav{margin-left:auto;display:flex;gap:26px;font-size:15px}header nav a{co
 </style>
 <header><div class="wrap"><svg viewBox="0 0 16 15" aria-hidden="true" id="goose"></svg><b>honkOS</b><nav><a href="../">Support us</a><a href="https://raw.githubusercontent.com/samsaraserenade/honkOS/main/honkOS.iso">Download (48 KB)</a></nav></div></header>
 <main class="wrap">
-  <h1>One honk is free. <span>After that, it's 4&nbsp;bits.</span></h1>
+  <h1>One honk is free. <span>After that, it's 1&nbsp;bit.</span></h1>
   <div class="plans">
     <div class="plan"><div class="top">Free <span>0 bits</span></div>
       <div class="screens"><pre class="screen" id="free" role="img" aria-label="A screen that says HONK once">HONK_</pre></div>
       <p id="freetext">1 honk. No advertisements, except the Pro upgrade prompt.</p><button id="up">Upgrade to Pro</button></div>
-    <div class="plan pro"><div class="top">Pro <span>4 bits</span></div>
+    <div class="plan pro"><div class="top">Pro <span>1 bit</span></div>
       <div class="screens"><pre class="screen run" role="img" aria-label="A screen filling with HONK, without end"></pre></div>
       <p>Unlimited honks, with premium honk scheduling. Cannot be cancelled.</p><button id="get">Get Pro</button></div>
     <div class="plan"><div class="top">Enterprise <span>Ask the goose</span></div>
@@ -65,12 +65,12 @@ header nav{margin-left:auto;display:flex;gap:26px;font-size:15px}header nav a{co
       <p>A second goose, in case the first one stops. The first one can't stop.</p><button id="sales">Contact sales</button></div>
   </div>
   <section><h2>Here is what you're paying for</h2><div>
-    <dl class="bits"><dt>Free</dt><dd>1111<b>1110</b></dd><dt>Pro</dt><dd>1111<b>0001</b></dd></dl>
-    <p>This is byte 15 of 19. In Free it tells the goose to stop. In Pro it tells the goose to start again. Both versions are 19 bytes, because the free one could always do this.</p></div></section>
+    <dl class="bits"><dt>Free</dt><dd>111<b>1</b>1110</dd><dt>Pro</dt><dd>111<b>0</b>1110</dd></dl>
+    <p>This is the last byte of 18. In Free it tells the goose to stop. In Pro it tells the goose to start again. Both versions are 18 bytes, because the free one could always do this.</p></div></section>
   <section><h2>Compare plans</h2><div class="scroll"><table>
     <thead><tr><td></td><th scope="col">Free</th><th scope="col">Pro</th><th scope="col">Enterprise</th></tr></thead>
     <tbody><tr><th scope="row">Honks</th><td>1</td><td>Unlimited</td><td>Unlimited, twice</td></tr>
-    <tr><th scope="row">Size</th><td>19 bytes</td><td>19 bytes</td><td>38 bytes</td></tr>
+    <tr><th scope="row">Size</th><td>18 bytes</td><td>18 bytes</td><td>36 bytes</td></tr>
     <tr><th scope="row">CPU use</th><td>100%</td><td>100%</td><td>200%</td></tr>
     <tr><th scope="row">Telemetry</th><td>None</td><td>None</td><td>None</td></tr>
     <tr><th scope="row">Sound</th><td>No</td><td>No</td><td>No</td></tr>
@@ -90,7 +90,7 @@ function run(el,text,full){
   draw();if(!still)setInterval(()=>{n+=1;draw()},45);else if(!full){n=cols()*9+14;draw()}
 }
 document.querySelectorAll('.run').forEach(el=>run(el,'',true));
-function upgrade(){if($('get').disabled)return;run($('free'),'HONK',false);$('freetext').textContent='4 bits changed. You have Pro now.';for(const id of['up','get']){$(id).disabled=true;$(id).textContent='Cannot be cancelled'}}
+function upgrade(){if($('get').disabled)return;run($('free'),'HONK',false);$('freetext').textContent='1 bit changed. You have Pro now.';for(const id of['up','get']){$(id).disabled=true;$(id).textContent='Cannot be cancelled'}}
 $('up').onclick=$('get').onclick=upgrade;
 $('sales').onclick=()=>{$('sales').textContent='honk'};
 </script>
