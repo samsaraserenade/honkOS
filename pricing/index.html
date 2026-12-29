@@ -28,7 +28,8 @@ h2{font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.12;letter-spacing:-.03em;fon
 .plan:first-child{padding-left:0;border:0}.plan:last-child{padding-right:0}
 .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;font-size:1.25rem;font-weight:600;letter-spacing:-.015em}
 .top span{font-weight:400;color:var(--soft)}
-.pro .top span{color:var(--beak)}
+.pro .top span{color:var(--beak)}.top s{color:var(--soft);font-size:.8em;margin-right:.25em}
+.off{font:600 .75rem/1 Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#2fd16b;background:#0a2a17;border-radius:99px;padding:5px 9px;margin-left:4px;vertical-align:3px;white-space:nowrap}
 .screens{display:flex;gap:8px;margin-bottom:20px}
 .screen{flex:1;min-width:0;height:212px;margin:0;background:#000;color:#b4b4b4;font:15px/20px var(--mono);padding:6px 8px;overflow:hidden;white-space:pre-wrap;word-break:break-all}
 .plan p{margin:0 0 22px;color:var(--soft)}
@@ -59,7 +60,7 @@ header nav{margin-left:auto;display:flex;gap:26px;font-size:15px}header nav a{co
     <div class="plan"><div class="top">Free <span>0 bits</span></div>
       <div class="screens"><pre class="screen" id="free" role="img" aria-label="A screen that says HONK once">HONK_</pre></div>
       <p id="freetext">1 honk. No advertisements, except the Pro upgrade prompt.</p><button id="up">Upgrade to Pro</button></div>
-    <div class="plan pro"><div class="top">Pro <span>1 bit</span></div>
+    <div class="plan pro"><div class="top"><div>Pro <em class="off">75% off</em></div><span><s aria-label="was 4 bits">4 bits</s> 1 bit</span></div>
       <div class="screens"><pre class="screen run" role="img" aria-label="A screen filling with HONK, without end"></pre></div>
       <p>Unlimited honks, with premium honk scheduling. Cannot be cancelled.</p><button id="get">Get Pro</button></div>
     <div class="plan"><div class="top">Eco <span>4 bits</span></div>
