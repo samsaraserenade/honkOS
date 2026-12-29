@@ -23,30 +23,32 @@ header span{margin-left:auto;color:var(--soft);font-size:15px}
 h1{font-size:clamp(2.5rem,5.2vw,4.1rem);line-height:1.04;letter-spacing:-.04em;font-weight:600;margin:30px 0 44px}
 h1 span{color:var(--soft)}
 h2{font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.12;letter-spacing:-.03em;font-weight:600;margin:0;text-wrap:balance}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.plan{padding:0 32px;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.plan{padding:0 22px;border-left:1px solid var(--line);display:flex;flex-direction:column}
 .plan:first-child{padding-left:0;border:0}.plan:last-child{padding-right:0}
 .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;font-size:1.25rem;font-weight:600;letter-spacing:-.015em}
 .top span{font-weight:400;color:var(--soft)}
 .pro .top span{color:var(--beak)}
 .screens{display:flex;gap:8px;margin-bottom:20px}
 .screen{flex:1;min-width:0;height:212px;margin:0;background:#000;color:#b4b4b4;font:15px/20px var(--mono);padding:6px 8px;overflow:hidden;white-space:pre-wrap;word-break:break-all}
-.plan p{margin:0 0 22px;color:var(--soft);min-height:3.1em}
+.plan p{margin:0 0 22px;color:var(--soft)}
+.asleep{color:#000!important;transition:color 1.2s}
 button{font:600 1rem/1 Inter,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:none;border:1px solid #4a4a50;border-radius:8px;padding:16px;width:100%;cursor:pointer;margin-top:auto}
 button:hover{border-color:#85858c}
 .pro button{background:var(--beak);border-color:var(--beak);color:#1b1206}.pro button:hover{background:#ffab5c}
 button:disabled{background:none!important;border-color:var(--line)!important;color:var(--soft)!important;cursor:default}
 section{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;padding-top:112px}
 section>div>p{color:var(--soft);max-width:34em;margin:24px 0 0}
-.bits{font:clamp(1.5rem,4.6vw,3.3rem)/1.35 var(--mono);display:grid;grid-template-columns:auto 1fr;column-gap:1.1em;align-items:baseline;margin:0}
-.bits dt{font:1.05rem Inter,"Segoe UI",system-ui,sans-serif;color:var(--soft)}.bits dd{margin:0;letter-spacing:.06em}
+.bits{font:clamp(1.02rem,3.7vw,2.5rem)/1.45 var(--mono);display:grid;grid-template-columns:auto 1fr;column-gap:.8em;align-items:baseline;margin:0}
+.bits dt{font:1.05rem Inter,"Segoe UI",system-ui,sans-serif;color:var(--soft)}.bits dd{margin:0;letter-spacing:.03em}
 .bits b{color:var(--beak);font-weight:inherit}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;min-width:500px}
 th,td{text-align:left;padding:13px 16px 13px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}
 thead th{font-weight:600}tbody th{color:var(--soft)}
 footer{color:var(--soft);font-size:15px;padding:88px 0 48px}
-@media(max-width:900px){header span{display:none}.wrap{padding:0 20px}h1{margin:16px 0 34px}.plans{grid-template-columns:minmax(0,1fr)}.plan,.plan:first-child,.plan:last-child{padding:28px 0;border:0;border-top:1px solid var(--line)}.plan p{min-height:0}section{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:72px}}
+@media(min-width:901px) and (max-width:1120px){.plans{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}.plan:nth-child(3){padding-left:0;border:0}.plan:nth-child(2){padding-right:0}}
+@media(max-width:900px){header span{display:none}.wrap{padding:0 20px}h1{margin:16px 0 34px}.plans{grid-template-columns:minmax(0,1fr)}.plan,.plan:first-child,.plan:last-child{padding:28px 0;border:0;border-top:1px solid var(--line)}section{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:72px}}
 header nav{margin-left:auto;display:flex;gap:26px;font-size:15px}header nav a{color:var(--soft);text-decoration:none}header nav a:hover{color:var(--ink)}
 @media(max-width:480px){header nav{gap:16px}}
 </style>
@@ -60,21 +62,24 @@ header nav{margin-left:auto;display:flex;gap:26px;font-size:15px}header nav a{co
     <div class="plan pro"><div class="top">Pro <span>1 bit</span></div>
       <div class="screens"><pre class="screen run" role="img" aria-label="A screen filling with HONK, without end"></pre></div>
       <p>Unlimited honks, with premium honk scheduling. Cannot be cancelled.</p><button id="get">Get Pro</button></div>
+    <div class="plan"><div class="top">Eco <span>4 bits</span></div>
+      <div class="screens"><pre class="screen" id="eco" role="img" aria-label="A screen that says HONK once, then sleeps">HONK_</pre></div>
+      <p>1 honk, then it sleeps. Costs more than Pro because it's better for the planet.</p><button id="nap">Get Eco</button></div>
     <div class="plan"><div class="top">Enterprise <span>Ask the goose</span></div>
       <div class="screens"><pre class="screen run" role="img" aria-label="A screen filling with HONK"></pre><pre class="screen run" role="img" aria-label="A second screen filling with HONK, as a backup"></pre></div>
       <p>A second goose, in case the first one stops. The first one can't stop.</p><button id="sales">Contact sales</button></div>
   </div>
   <section><h2>Here is what you're paying for</h2><div>
-    <dl class="bits"><dt>Free</dt><dd>111<b>1</b>1110</dd><dt>Pro</dt><dd>111<b>0</b>1110</dd></dl>
-    <p>This is the last byte of 18. In Free it tells the goose to stop. In Pro it tells the goose to start again. Both versions are 18 bytes, because the free one could always do this.</p></div></section>
+    <dl class="bits"><dt>Free</dt><dd>11101011 11111110</dd><dt>Pro</dt><dd>11101011 111<b>0</b>1110</dd><dt>Eco</dt><dd>111<b>1</b>101<b>0</b> 1111<b>0</b>1<b>0</b>0</dd></dl>
+    <p>These are the last 2 bytes of 18. In Free they tell the goose to stop. In Pro they tell it to start again. In Eco they tell it to sleep. You pay for the bits we changed. All versions are 18 bytes, because the free one could always do this.</p></div></section>
   <section><h2>Compare plans</h2><div class="scroll"><table>
-    <thead><tr><td></td><th scope="col">Free</th><th scope="col">Pro</th><th scope="col">Enterprise</th></tr></thead>
-    <tbody><tr><th scope="row">Honks</th><td>1</td><td>Unlimited</td><td>Unlimited, twice</td></tr>
-    <tr><th scope="row">Size</th><td>18 bytes</td><td>18 bytes</td><td>36 bytes</td></tr>
-    <tr><th scope="row">CPU use</th><td>100%</td><td>100%</td><td>200%</td></tr>
-    <tr><th scope="row">Telemetry</th><td>None</td><td>None</td><td>None</td></tr>
-    <tr><th scope="row">Sound</th><td>No</td><td>No</td><td>No</td></tr>
-    <tr><th scope="row">Support</th><td>honk</td><td>honk</td><td>Honk</td></tr></tbody></table></div></section>
+    <thead><tr><td></td><th scope="col">Free</th><th scope="col">Pro</th><th scope="col">Eco</th><th scope="col">Enterprise</th></tr></thead>
+    <tbody><tr><th scope="row">Honks</th><td>1</td><td>Unlimited</td><td>1</td><td>Unlimited, twice</td></tr>
+    <tr><th scope="row">Size</th><td>18 bytes</td><td>18 bytes</td><td>18 bytes</td><td>36 bytes</td></tr>
+    <tr><th scope="row">CPU use</th><td>100%</td><td>100%</td><td>0%</td><td>200%</td></tr>
+    <tr><th scope="row">Telemetry</th><td>None</td><td>None</td><td>None</td><td>None</td></tr>
+    <tr><th scope="row">Sound</th><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+    <tr><th scope="row">Support</th><td>honk</td><td>honk</td><td>Asleep</td><td>Honk</td></tr></tbody></table></div></section>
   <footer>honkOS is a goose. Nothing here is for sale.</footer>
 </main>
 <script>
@@ -92,6 +97,7 @@ function run(el,text,full){
 document.querySelectorAll('.run').forEach(el=>run(el,'',true));
 function upgrade(){if($('get').disabled)return;run($('free'),'HONK',false);$('freetext').textContent='1 bit changed. You have Pro now.';for(const id of['up','get']){$(id).disabled=true;$(id).textContent='Cannot be cancelled'}}
 $('up').onclick=$('get').onclick=upgrade;
+$('nap').onclick=()=>{$('eco').classList.add('asleep');$('nap').disabled=true;$('nap').textContent='Asleep'};
 $('sales').onclick=()=>{$('sales').textContent='honk'};
 </script>
 </html>
