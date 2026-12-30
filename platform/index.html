@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>honkOS | The all-in-one platform for honking</title>
+<meta name="description" content="honkOS helps modern teams honk smarter, not harder, so they can focus on what matters: honking.">
+<meta property="og:title" content="honkOS platform">
+<meta property="og:description" content="The all-in-one platform for honking.">
+<meta property="og:url" content="https://samsaraserenade.github.io/honkOS/platform/">
+<meta property="og:image" content="https://samsaraserenade.github.io/honkOS/platform/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../goose.svg">
+<style>
+:root{color-scheme:light;--bg:#fff;--panel:#fff;--line:#e6e4ee;--ink:#15131d;--soft:#64607a;--beak:#ff9a3c;--v:#6d3bf5;--grad:linear-gradient(95deg,#6d3bf5,#c23bd8 55%,#ff7a59)}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--v);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.news{display:block;width:100%;border:0;background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:10px 20px}
+header .wrap{display:flex;align-items:center;gap:11px;height:72px}.app{width:34px;height:34px;border-radius:9px;background:#15131d;display:grid;place-items:center;flex:none}.app svg{width:74%}header b{font-weight:650}
+nav{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:15px;color:var(--soft)}nav a:hover{color:var(--ink)}
+.go,.alt{border-radius:11px;padding:13px 22px;font-weight:600;border:0;display:inline-block}.go{background:var(--v);color:#fff;box-shadow:0 10px 24px -10px #6d3bf5aa}.go:hover{background:#5b2ae0}.alt{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}.alt:hover{box-shadow:inset 0 0 0 1px #b9b4cd}nav .go{padding:9px 16px;font-size:15px}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1.07;text-wrap:balance;margin:0}h1{font-size:clamp(2.6rem,6.6vw,4.9rem)}h2{font-size:clamp(1.9rem,4vw,2.9rem)}h3{margin:0;font-size:1.12rem;font-weight:650;letter-spacing:-.01em}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--soft);margin:18px 0 0;max-width:36em;text-wrap:pretty}.tiny{color:var(--soft);font-size:14px;margin:14px 0 0}
+.mid{text-align:center}.mid .sub{margin-left:auto;margin-right:auto;text-wrap:balance}
+main>section:not(#skins,.hero){padding-top:clamp(84px,11vw,144px)}
+.hero{position:relative;padding-top:clamp(48px,7vw,88px)!important}.hero::before{content:"";-webkit-mask:linear-gradient(#000 45%,#0000);mask:linear-gradient(#000 45%,#0000);position:absolute;z-index:-1;inset:-120px 0 20%;background:radial-gradient(50% 60% at 22% 30%,#d9c9ff,#0000),radial-gradient(45% 55% at 80% 22%,#ffd4e6,#0000),radial-gradient(40% 50% at 55% 80%,#ffe6cc,#0000)}
+.pill{border:0;border-radius:99px;background:#fffc;box-shadow:inset 0 0 0 1px #d8cdf8;padding:7px 16px;font-size:14px;color:var(--v);font-weight:500;margin-bottom:24px}
+.acts2{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.loved{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px;font-size:14px;color:var(--soft)}.loved span{display:flex}.loved .app{border-radius:50%;margin-left:-10px;box-shadow:0 0 0 3px #fff}
+.win{margin:56px auto 0;max-width:960px;border-radius:16px 16px 0 0;overflow:hidden;background:#000;text-align:left;box-shadow:0 0 0 1px #0002,0 50px 90px -40px #3a1d8f88}.win .bar{display:flex;gap:7px;align-items:center;background:#f3f1f8;padding:12px 16px;font-size:13px;color:var(--soft)}.win .bar i{width:11px;height:11px;border-radius:50%;background:#d3cfde}.win .bar span{margin:0 auto;transform:translateX(-24px)}
+.win pre{margin:0;height:clamp(230px,36vw,400px);padding:14px 18px;color:#d0d0d0;font:clamp(17px,2.2vw,24px)/1.2 ui-monospace,"DejaVu Sans Mono",monospace}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 46px;margin-top:30px;color:#8f8ba3;font-size:1.3rem;letter-spacing:-.02em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:44px}.stats strong{display:block;font-size:3.6rem;letter-spacing:-.05em;line-height:1.1}.stats p{margin:6px 0 0;color:var(--soft)}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}.bento>div{border-radius:20px;background:#f7f5fc;padding:26px;display:flex;flex-direction:column;overflow:hidden;min-height:300px}.bento p{margin:6px 0 22px;color:var(--soft);font-size:16px}.bento .two{grid-column:span 2}.fill{margin:auto -26px -26px;background:#000;color:#d0d0d0;font:15px/1.3 ui-monospace,monospace;padding:14px 26px;height:150px;overflow:hidden;word-break:break-all}
+.big18{margin:auto;font-size:7rem;font-weight:700;letter-spacing:-.07em;line-height:1;padding:0 .08em}
+.chat{margin-top:auto;display:flex;flex-direction:column;gap:8px;height:190px}.log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}.log span{align-self:flex-start;background:#fff;border-radius:13px;padding:8px 14px;font-size:15px;max-width:85%;overflow-wrap:anywhere}.log .me{align-self:flex-end;background:var(--v);color:#fff}
+.chat form{display:flex;gap:8px}.chat input{flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;background:#fff;padding:9px 14px}.chat .go{padding:9px 16px}
+.off{margin:auto;display:grid;gap:12px;width:100%}.off span{display:flex;justify-content:space-between;background:#fff;border-radius:11px;padding:10px 14px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:44px;counter-reset:s}.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#efe9ff;color:var(--v);font-weight:650;margin-bottom:16px}.steps p{margin:6px 0 0;color:var(--soft)}
+#skins{--bg:#0e0e10;--panel:#19191c;--line:#2b2b30;--ink:#f6f6f7;--soft:#9d9da4;color:var(--ink);background:var(--bg);margin-top:clamp(84px,11vw,144px);padding:clamp(72px,9vw,112px) 0;text-align:center}#skins .sub{margin-inline:auto}#skins .tiny{text-align:center}
+.buy{display:block;width:max-content;margin:30px auto 0;border:0;border-radius:11px;background:#fff;color:#111;font-weight:600;padding:14px 26px}.buy s{opacity:.45;font-weight:400;margin:0 4px}.buy:disabled{opacity:.5;cursor:default}
+.styles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:44px}.styles div{background:var(--panel);border-radius:17px;padding:18px 10px 13px;text-align:center;font-size:14px;box-shadow:inset 0 0 0 1px var(--line)}.styles svg{width:74%;display:block;margin:0 auto 12px}
+.case{position:relative;margin:44px auto 0;max-width:1120px;overflow:hidden;padding:12px 0;-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000)}.case::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--beak)}
+.belt{display:flex;gap:10px;width:max-content;margin-left:50%}.skin{width:150px;flex:none;background:linear-gradient(#1b1b1f 55%,color-mix(in srgb,var(--r) 26%,#1b1b1f));border-radius:13px;border-bottom:4px solid var(--r);padding:16px 10px 10px;text-align:center;font-size:13px}.skin svg{width:92px;display:block;margin:0 auto 10px}
+.got{display:flex;align-items:center;gap:36px;max-width:640px;margin:36px auto 0;padding:26px 32px;border-radius:22px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--r)}.got[hidden]{display:none}#gotpic{flex:none;width:170px}#gotpic svg{width:100%;display:block}.got b{font-weight:600;font-size:1.3rem;letter-spacing:-.02em}.got p{margin:6px 0 0;color:var(--soft)}.got .tiny{text-align:left;margin-top:12px}.acts button{margin-top:16px;border:0;border-radius:999px;background:var(--beak);color:#1b1206;font-weight:600;padding:11px 20px}
+.styles div small{display:block;color:var(--soft);font-variant-numeric:tabular-nums}.styles div{border-bottom:3px solid var(--r)}
+.got{text-align:left}
+.scroll{overflow-x:auto;margin-top:40px}table{width:100%;border-collapse:collapse}th,td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);font-weight:400}thead th{font-weight:650}td:nth-child(2),thead th:nth-child(2){background:#f5f1ff}td:nth-child(3){color:var(--soft)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}.quotes div{border-radius:20px;box-shadow:inset 0 0 0 1px var(--line);padding:26px;display:flex;flex-direction:column}.quotes p{margin:0 0 26px;font-size:1.1rem;text-wrap:pretty}.quotes small{display:flex;gap:12px;align-items:center;margin-top:auto;color:var(--soft);font-size:14px;line-height:1.35}.quotes small b{display:block;color:var(--ink);font-weight:600}
+.last{background:var(--grad);color:#fff;border-radius:28px;padding:clamp(48px,7vw,84px) 24px}.last .sub{color:#fffd}.last .alt{color:#15131d}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:48px 0 130px;font-size:15px;color:var(--soft)}.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.cols b{display:block;color:var(--ink);font-weight:600;margin-bottom:10px}.cols button{display:block;border:0;background:none;padding:4px 0;color:inherit;text-align:left}.cols button:hover{color:var(--ink)}footer p{margin:44px 0 0}
+.float{position:fixed;z-index:9;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 0 0 1px #0000000f,0 20px 50px -14px #2a175e66;font-size:15px}
+#cookies{left:50%;transform:translateX(-50%);bottom:20px;width:min(620px,calc(100% - 32px));padding:18px 20px;display:flex;gap:18px;align-items:center}.float[hidden]{display:none!important}#cookies p{margin:0;flex:1}#cookies div{display:flex;gap:8px;flex:none}#cookies button{padding:9px 15px}
+#toast{left:20px;bottom:20px;padding:11px 18px 11px 11px;display:flex;gap:12px;align-items:center;line-height:1.35}#toast small{color:var(--soft);display:block}
+@media(max-width:820px){nav a:not(.go){display:none}.stats,.steps,.quotes,.bento{grid-template-columns:1fr}.bento .two{grid-column:auto}.bento>div{min-height:270px}.styles{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){th,td{padding:12px 10px;font-size:15px}.got{flex-direction:column;gap:16px;text-align:center;padding:24px 20px}.got .tiny{text-align:center}#gotpic{width:120px}#cookies{flex-direction:column;align-items:stretch;gap:12px}#cookies button{flex:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<button class="news" type="button" data-honk>🎉 We raised 1 goose. Read the announcement →</button>
+<header><div class="wrap"><span class="app" data-goose></span><b>honkOS</b><nav><a href="#features">Features</a><a href="#skins">Skins</a><a href="../pricing/">Pricing</a><a href="../">Donate</a><a class="go" href="#skins">Get started</a></nav></div></header>
+<main>
+<section class="hero mid"><div class="wrap">
+  <button class="pill" type="button" data-honk>✨ Introducing Goose 2.0 →</button>
+  <h1>The <span style="white-space:nowrap">all-in-one</span> platform for <span class="grad">honking</span></h1>
+  <p class="sub">honkOS helps modern teams honk smarter, not harder, so they can focus on what matters: honking.</p>
+  <div class="acts2"><a class="go" href="#skins">Start honking free</a><button class="alt" type="button" data-honk>Book a demo</button></div>
+  <p class="tiny">No credit card required. It wouldn't know what to do with one.</p>
+  <div class="loved"><span id="faces"></span>Loved by 1+ geese</div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>The honkOS dashboard</span></div><pre id="dash">HONK_</pre></div>
+</div></section>
+
+<section class="wrap mid"><p class="tiny" style="margin:0">Trusted by geese at the world's leading ponds</p><div class="logos"><b>Lake</b><i style="font-family:Georgia,serif">The Canal</i><b style="letter-spacing:.14em">PUDDLE</b><span>golfcourse</span><b style="font-family:Georgia,serif">Car Park</b><span style="letter-spacing:.06em">Fountain</span></div></section>
+
+<section class="wrap"><h2>Honking is broken.</h2><p class="sub">Today's teams honk across 14 different tools. Honks get lost. Bread goes missing. There has to be a better way.</p>
+  <div class="stats"><div><strong class="grad">87%</strong><p>of geese still honk by hand</p></div><div><strong class="grad">4.2h</strong><p>lost every week to not honking</p></div><div><strong class="grad">10x</strong><p>is a number we also have</p></div></div><p class="tiny">Source: a goose, 2026.</p></section>
+
+<section class="wrap" id="features"><h2>Everything you need to honk.<br>Nothing you don't.</h2>
+  <div class="bento">
+    <div class="two"><h3>Honk</h3><p>Our flagship feature.</p><div class="fill" aria-hidden="true" id="fill"></div></div>
+    <div><h3>Lightweight</h3><p>The whole thing, in bytes. This page is a thousand times bigger.</p><span class="big18 grad">18</span></div>
+    <div><h3>Seamless integrations</h3><p>Connects to all the tools you love.</p><div class="off"><span>Keyboard <b>No</b></span><span>Internet <b>No</b></span><span>Your other tools <b>No</b></span></div></div>
+    <div class="two"><h3>Honk AI</h3><p>Ask your goose anything. Trained on 4 bytes of proprietary data.</p><div class="chat"><div class="log" id="log" aria-live="polite"><span>Hi! How can I honk you today?</span></div><form id="ask"><input aria-label="Ask the goose" placeholder="Summarise my quarter" maxlength="200" autocomplete="off"><button class="go">Ask</button></form></div></div>
+  </div></section>
+
+<section class="wrap"><h2>Get started in minutes</h2><div class="steps"><div><h3>Boot honkOS</h3><p>It takes less than a second. We had to say minutes.</p></div><div><h3>HONK</h3><p>This part is automated.</p></div><div><h3>Scale</h3><p>Get a second goose.</p></div></div></section>
+
+<section id="skins"><div class="wrap"><h2>Make it yours</h2><p class="sub">Open a honk case. Every skin is a real operating system.</p></div>
+  <div class="case"><div class="belt" id="belt"></div></div>
+  <div class="wrap"><button class="buy" id="open">Open a honk case <s>4 bits</s> 1 bit</button>
+  <div class="got" id="got" hidden><div id="gotpic"></div><div><b id="gotname"></b><p id="gottext"></p><div class="acts"><button id="iso">Download the ISO (48 KB)</button></div><p class="tiny">Boots in a virtual machine, or on a PC old enough to have a BIOS.</p></div></div>
+  <p class="tiny" id="bag" aria-live="polite">You have 0 geese.</p>
+  <div class="styles" id="styles"></div><p class="tiny">These are the real odds. The geese going past are for decoration.</p></div></section>
+
+<section class="wrap"><h2>How we compare</h2><div class="scroll"><table><thead><tr><td></td><th scope="col">honkOS</th><th scope="col">Other operating systems</th></tr></thead><tbody>
+  <tr><th scope="row">Honks</th><td>✓</td><td>Only if you ask</td></tr><tr><th scope="row">Viruses</th><td>Nowhere to put them</td><td>✓</td></tr><tr><th scope="row">Forced updates</th><td>✗</td><td>✓</td></tr><tr><th scope="row">Knows what a file is</th><td>✗</td><td>✓</td></tr><tr><th scope="row">Can be turned off</th><td>At the wall</td><td>✓</td></tr><tr><th scope="row">Is a goose</th><td>✓</td><td>✗</td></tr></tbody></table></div></section>
+
+<section class="wrap"><h2>Don't take our word for it</h2><div class="quotes" id="quotes"></div></section>
+
+<section class="wrap mid"><div class="last"><h2>Ready to 10x your honk?</h2><p class="sub">Join the 1 goose already honking.</p><div class="acts2"><a class="alt" href="#skins">Start honking free</a></div></div></section>
+</main>
+<footer><div class="wrap"><div class="cols" id="cols"></div><p>honkOS is a goose. Nothing here is for sale. The statistics are made up. The 18 bytes and the odds are real.</p></div></footer>
+
+<div class="float" id="cookies" role="region" aria-label="Cookies"><p id="ctext">We value your privacy. The goose has eaten your cookies.</p><div><button class="alt" type="button" id="manage">Manage geese</button><button class="go" type="button" id="accept">Accept all</button></div></div>
+<div class="float" id="toast" hidden><span class="app" data-goose></span><span><span id="tt"></span><small id="tw"></small></span></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const G=['.........XXX....','........XXXXX...','........XX.XXoo.','........XXXXXooo','........XXXX....','.........XXX....','.........XXX....','.X.......XXX....','.XXX....XXXX....','.XXXXXXXXXXXX...','..XXXXXXXXXXX...','...XXXXXXXXX....','....XXXXXXX.....','.....o..o.......','.....oo.oo......'];
+const goose=(body='#fff',beak='#ff9a3c',s='.86')=>G.map((l,y)=>[...l].map((c,x)=>c==='.'?'':`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${c==='X'?body:beak}"/>`).join('')).join('');
+const gooseSvg=(...a)=>`<svg viewBox="0 0 16 15" aria-hidden="true">${goose(...a)}</svg>`;
+for(const s of document.querySelectorAll('[data-goose]'))s.innerHTML=gooseSvg();
+$('faces').innerHTML=['#fff','#fffafa','#fffff0','#f0ead6'].map(c=>`<span class="app">${gooseSvg(c)}</span>`).join('');
+$('fill').textContent='HONK'.repeat(260);
+$('quotes').innerHTML=[['Before honkOS, I had a computer.','Gary','Head of Pond'],['We replaced our entire stack. We would like it back.','Margaret','VP of Bread'],['honk','Goose','Founder, honkOS']].map(([q,n,j],i)=>`<div><p>“${q}”</p><small><span class="app">${gooseSvg(['#fff','#f0ead6','#fff'][i])}</span><span><b>${n}</b>${j}</span></small></div>`).join('');
+$('cols').innerHTML=Object.entries({Product:['Honk','Honk Pro','Honk for Teams','Changelog'],Solutions:['For geese','For ducks','For enterprise geese','By pond'],Company:['About','Careers (1 goose)','Press','Bread'],Legal:['Privacy','Terms','Cookies (eaten)','Beak']}).map(([h,l])=>`<div><b>${h}</b>${l.map(t=>`<button type="button" data-honk>${t}</button>`).join('')}</div>`).join('');
+// The case. [name, body, beak, rarity, chance in 10,000, the text's colour at boot (0-63 each), what there is to say]
+const SKINS=[['White','#fff','#ff9a3c','#6f8cff',7992,[63,63,63],"It's white."],['Snow','#fffafa','#ff9a3c','#9a63ff',1598,[63,61,61],"A different white."],['Ivory','#fffff0','#ff9a3c','#e04be0',200,[63,63,59],"Warmer. You can tell if you've paid for it."],['Eggshell','#f0ead6','#ff9a3c','#e04be0',120,[60,58,53],"Been in the bread."],['Glass','#ffffff30','#ff9a3c40','#ff5555',64,[14,14,14],"You can nearly see it."],['Midnight','#0000','#0000','#ffc83d',26,[0,0,0],"Boots to a black screen. That's the skin."]];
+const skin=([n,a,b,r])=>`<div class="skin" style="--r:${r}">${gooseSvg(a,b)}${n==='Midnight'?'★ ':''}${n}</div>`;
+$('styles').innerHTML=SKINS.map(([n,a,b,r,c])=>`<div style="--r:${r}">${gooseSvg(a,b)}${n}<small>${(c/100).toFixed(2)}%</small></div>`).join('');
+const roll=()=>{let x=Math.random()*1e4;return SKINS.find(k=>(x-=k[4])<0)??SKINS[0]};
+const passing=()=>Math.random()<.09?SKINS[5]:roll(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('belt').innerHTML=Array.from({length:14},()=>skin(passing())).join('');$('belt').style.transform='translateX(-1035px)';
+let mine=null;const bag={};
+const wearOf=f=>f<.07?'Factory New':f<.15?'Minimal Wear':f<.38?'Field-Tested':f<.45?'Well-Worn':'Battle-Scarred';
+function tick(){try{const a=ac??=new AudioContext,o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=1500;g.gain.setValueAtTime(.035,a.currentTime);g.gain.exponentialRampToValueAtTime(.0005,a.currentTime+.025);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.03)}catch{}}
+$('open').onclick=async()=>{
+  const b=$('open'),belt=$('belt'),won=roll(),AT=46;b.disabled=true;$('got').hidden=true;
+  belt.innerHTML=Array.from({length:54},(_,i)=>skin(i===AT?won:passing())).join('');
+  const to=-(AT*160+10+Math.random()*130);
+  if(!still){const run=belt.animate([{transform:'translateX(-75px)'},{transform:`translateX(${to}px)`}],{duration:6200,easing:'cubic-bezier(.1,.62,.08,1)',fill:'forwards'});let last=0,going=true;
+    (function watch(){if(!going)return;const at=Math.floor(-new DOMMatrix(getComputedStyle(belt).transform).m41/160);if(at!==last){last=at;tick()}requestAnimationFrame(watch)})();
+    await run.finished.catch(()=>{});going=false;run.cancel()}
+  belt.style.transform=`translateX(${to}px)`;show(won,Math.random());b.disabled=false;b.innerHTML='Open another <s>4 bits</s> 1 bit';honk()};
+function show(k,wear){
+  mine={skin:k,wear};bag[k[0]]=(bag[k[0]]??0)+1;$('got').style.setProperty('--r',k[3]);$('gotpic').innerHTML=gooseSvg(k[1],k[2]);
+  $('gotname').textContent=`${k[0]==='Midnight'?'★ ':''}Goose | ${k[0]} (${wearOf(wear)})`;$('gottext').textContent=`${k[6]} Wear ${wear.toFixed(4)}.${wear>=.45?' It boots, but the letters have moved.':''}`;$('got').hidden=false;
+  const n=Object.values(bag).reduce((a,c)=>a+c,0);$('bag').textContent=`You have ${n} ${n===1?'goose':'geese'}: ${SKINS.filter(s=>bag[s[0]]).map(s=>`${bag[s[0]]} ${s[0]}`).join(', ')}. You've spent ${n} ${n===1?'bit':'bits'}.`}
+// honkOS.iso, without its zeros. A skin is 13 bytes in front of the goose's 18: they set the colour text is drawn in.
+const ISO={496:'AAAAAAAAAAAAAAAAAABVqg==',32768:'AUNEMDAxAQBIT05LICAgICAgICAgICAgICAgICAgICAgICAgICAgIEhPTktPUyAgICAgICAgICAgICAgICAgICAgICAgICAgAAAAAAAAAAAYAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAQEAAAEACAgACgAAAAAAAAoWAAAAAAAAAAAAABcAAAAAIgAVAAAAAAAAFQAIAAAAAAgAfgwdEgAAAAIAAAEAAAEBACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgSE9OS09TICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBBIEdPT1NFICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIEhPTksgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgMjAyNjEyMjkxODAwMDAwMAAyMDI2MTIyOTE4MDAwMDAwADAwMDAwMDAwMDAwMDAwMDAAMDAwMDAwMDAwMDAwMDAwMAABAAAAAAAAAAAAAAAAAAA=',34816:'AENEMDAxAUVMIFRPUklUTyBTUEVDSUZJQ0FUSU9OAAA=',34880:'AAAAAAAAABMAAAAAAAAAAA==',36864:'/0NEMDAxAQAAAAAAAAAAAA==',38912:'AQAAAEhPTksAAAAAAAAAAAAAAAAAAAAAAAAAABS7VaqIAAAAAAABABQAAAAAAAAA',40960:'uEgOzRCwT80QSM0QsEvNEOv+AAAAAAAAAAAAAAAAAAA=',41456:'AAAAAAAAAAAAAAAAAABVqg==',43008:'IgAVAAAAAAAAFQAIAAAAAAgAfgwdEgAAAAIAAAEAAAEBACIAFQAAAAAAABUACAAAAAAIAH4MHRIAAAACAAABAAABAQEAAAAAAAAAAAAAAAA=',45056:'AQAVAAAAAQAAAAAAAAAAAA==',47104:'AQAAAAAVAAEAAAAAAAAAAA==',0:'uEgOzRCwT80QSM0QsEvNEOv+AAAAAAAAAAAAAAAAAAA='};
+function makeIso({skin:[name,,,,,[r,g,b]],wear}){
+  const d=new Uint8Array(49152);for(const at in ISO)d.set(Uint8Array.from(atob(ISO[at]),c=>c.charCodeAt(0)),+at);
+  const paint=[0xb8,0x10,0x10,0xbb,7,0,0xb6,r,0xb9,b,g,0xcd,0x10],h=[0xb8,0x48,0x0e,0xcd,0x10],k=[0xcd,0x10,0xb0,0x4b,0xcd,0x10,0xeb,0xfe];
+  const honk=wear<.45?[...h,0xb0,0x4f,0xcd,0x10,0x48,...k]:[...h,0xb0,0x4e,0xcd,0x10,0x40,...k]; // scarred: the O and the N have swapped
+  for(const at of[0,0xa000])d.set([...paint,...honk],at);
+  const put=(at,len,t)=>d.set(Uint8Array.from(t.toUpperCase().padEnd(len).slice(0,len),c=>c.charCodeAt(0)),at);
+  put(0x8000+40,32,`HONK_${name}`);put(0x8000+574,128,`GOOSE ${name} ${wearOf(wear).replace('-',' ')} ${wear.toFixed(4)}`);return d}
+$('iso').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([makeIso(mine)],{type:'application/x-iso9660-image'}));a.download=`honkOS-${mine.skin[0]}-${wearOf(mine.wear).replace(' ','-')}.iso`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)};
+var ac;function honk(){try{const a=ac??=new AudioContext,t=a.currentTime;[0,.24].forEach(d=>{const o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(310,t+d);o.frequency.exponentialRampToValueAtTime(225,t+d+.17);f.type='bandpass';f.frequency.value=950;f.Q.value=2.5;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.3,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.2);o.connect(f).connect(g).connect(a.destination);o.start(t+d);o.stop(t+d+.22)})}catch{}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-honk]');if(b){b.textContent='HONK';honk()}});
+const say=(t,me)=>{const s=document.createElement('span');if(me)s.className='me';s.textContent=t;$('log').append(s);$('log').scrollTop=1e6};
+$('ask').onsubmit=e=>{e.preventDefault();const i=e.target.querySelector('input'),t=i.value.trim()||i.placeholder;say(t,1);i.value='';i.placeholder='Ask a follow-up';setTimeout(()=>{say(/\?$/.test(t)?'Great question! honk':'honk');honk()},650)};
+$('manage').onclick=()=>{$('ctext').textContent='All geese are strictly necessary.';$('manage').remove();honk()};
+const news=[['Someone in a pond just honked','2 minutes ago'],['A goose is looking at this page','right now'],['Only 1 honk left at this price','since 2026'],['Someone just opened a case','It was White']];let nth=0;
+function toast(){if(nth>=news.length)return;[$('tt').textContent,$('tw').textContent]=news[nth++];$('toast').hidden=false;setTimeout(()=>{$('toast').hidden=true;setTimeout(toast,14000)},5000)}
+$('accept').onclick=()=>{$('cookies').hidden=true;honk();setTimeout(toast,5000)};
+</script>
+</html>
